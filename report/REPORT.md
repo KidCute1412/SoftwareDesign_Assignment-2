@@ -317,8 +317,8 @@ Follow these steps to reproduce the environment.
 ### Step 0: Clone the Repository
 Start by cloning the project to your local machine:
 ```bash
-git clone <your-repository-url>
-cd <project-folder>
+git clone https://github.com/KidCute1412/SoftwareDesign_Assignment-2.git
+cd SoftwareDesign_Assignment-2
 ```
 
 ### Step 1: Deployment
@@ -545,5 +545,5 @@ The API attempts to "probe" the Slave again to see if it has recovered.
 ---
 
 ## 6. Reference
-- **GitHub Repository:** [Link]
+- **GitHub Repository:** https://github.com/KidCute1412/SoftwareDesign_Assignment-2
 - **Demo Video:** [Link]
