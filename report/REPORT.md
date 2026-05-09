@@ -443,7 +443,7 @@ Verifying standard API behavior when all components are healthy.
 ```
 
 
-### 4.2 Read Operation (GET /products)
+### 5.2 Read Operation (GET /products)
 
 #### **1st time**
 - **Request:** `GET http://localhost/products`
@@ -502,7 +502,7 @@ Verifying standard API behavior when all components are healthy.
 ## 6. Chaos Testing & Fault Tolerance
 Demonstrating the system's resilience by simulating failures.
 
-### 5.1 API Node Failure (Nginx Failover)
+### 6.1 API Node Failure (Nginx Failover)
 **Scenario:** Stop `api-node-b` while traffic is active.
 - **Before:** Requests are distributed between Node A and Node B.
 - **Action:** `docker stop api-node-b` + call GET `localhost/products`
@@ -532,7 +532,7 @@ Demonstrating the system's resilience by simulating failures.
 ```
 
 
-### 5.2 Slave Database Failure (Circuit Breaker)
+### 6.2 Slave Database Failure (Circuit Breaker)
 **Scenario:** Stop `db-slave` during Read operations.
 - **Action:** `docker stop db-slave`
 - **Result:** The API detects the failure, trips the Circuit Breaker, and redirects reads to the Master (Fallback).
