@@ -1,32 +1,77 @@
-# VIETNAM NATIONAL UNIVERSITY, HO CHI MINH CITY
-# UNIVERSITY OF SCIENCE
-# FACULTY OF INFORMATION TECHNOLOGY
-
-<br/>
 <p align="center">
-  <img src="images/logo-hcmus.png" width="300"/>
+  <b>VIETNAM NATIONAL UNIVERSITY, HO CHI MINH CITY</b><br/>
+  <b>UNIVERSITY OF SCIENCE - FACULTY OF INFORMATION TECHNOLOGY</b>
 </p>
-<br/>
 
-<h2 align="center">ASSIGNMENT 2 REPORT</h2>
+<p align="center">
+  <img src="images/logo-hcmus.png" width="250"/>
+</p>
+
+<h1 align="center">ASSIGNMENT 2 REPORT</h1>
 <h1 align="center">SCALABLE SYSTEM DESIGN & IMPLEMENTATION</h1>
 
-<br/>
-<br/>
+<div align="center">
+  <p>
+    <b>Course:</b> Software Design<br/>
+    <b>Instructor:</b> Pham Minh Tuan, Ngo Ngoc Dang Khoa
+  </p>
+  <p>
+    <b>Performed by:</b><br/>
+    <b>Le Tuan Loc</b> - ID: <b>23127404</b>
+  </p>
+  <p>Ho Chi Minh City, May 2026</p>
+</div>
 
-**Course:** Software Design  
-**Instructor:** Pham Minh Tuan, Ngo Ngoc Dang Khoa  
+<div style="page-break-after: always;"></div>
 
-<br/>
+<style>
+  /* Tự động ngắt trang trước mỗi mục lớn (Mục 1, 2, 3...) */
+  h2 {
+    page-break-before: always;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+  }
+  /* Thu nhỏ font chữ của code blocks */
+  pre {
+    page-break-inside: auto !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    background-color: #f8f9fa !important;
+    border: 1px solid #ddd !important;
+    border-radius: 4px !important;
+  }
+  code {
+    white-space: pre-wrap !important;
+    font-size: 11px !important;
+  }
+  /* Giảm khoảng cách giữa tiêu đề và code */
+  h3, h4 {
+    margin-bottom: 5px !important;
+    margin-top: 15px !important;
+  }
+</style>
 
-**Performed by:**  
-**Le Tuan Loc** - ID: **23127404**  
+## 1. Evaluation Criteria
+This project aims for the **Advanced Implementation** level with a full high-availability stack.
 
-<p align="center">Ho Chi Minh City, May 2026</p>
+### 1.1 Implementation Levels
+- **Advanced Implementation (2.0 pts):** Full system with Load Balancer + 2 API Nodes + Master-Slave Database Replication (Read/Write splitting). [**COMPLETED**]
+
+
+### 1.2 Completion Checklist
+| Criteria | Weight | Description | Status |
+| :--- | :--- | :--- | :--- |
+| **System Functionality** | 40% | Load balancer works; DB replication is active; API handles requests. | 100% |
+| **Read/Write Splitting** | 20% | Correct routing of queries to Master vs. Slave. | 100% |
+| **Fault Tolerance** | 10% | The system handles a single node failure gracefully. | 100% |
+| **Documentation Quality** | 15% | Clear, concise, and technically accurate step-by-step guide. | 100% |
+| **Video Presentation** | 15% | Professionalism, clarity of explanation, and successful live demo. | 100% |
 
 ---
 
-## 1. System Architecture Diagram
+## 2. System Architecture Diagram
 The system is built on a 3-tier architecture designed for horizontal scalability and high availability.
 
 <div align="center">
@@ -88,10 +133,10 @@ graph TD
 
 ---
 
-## 2. Configuration Snippets
+## 3. Configuration Snippets
 This section explains the core logic and configuration files required for the system to operate.
 
-### 2.1 Infrastructure (Docker Compose)
+### 3.1 Infrastructure (Docker Compose)
 The `docker-compose.yml` orchestrates all 5 components. Environment variables are managed directly within the file for a streamlined deployment.
 
 ```yaml
@@ -183,10 +228,10 @@ volumes:
 
 ```
 
-### 2.2 API Logic Implementation
+### 3.2 API Logic Implementation
 The API is written in Node.js, utilizing a clean and modular structure to handle complex infrastructure requirements.
 
-#### 2.2.1 Configuration & Database Pools
+#### 3.2.1 Configuration & Database Pools
 We maintain two separate connection pools to implement Read/Write splitting. Configurations are loaded from environment variables defined in the orchestration layer.
 
 ```javascript
@@ -214,7 +259,7 @@ const readPool = new Pool({
 });
 ```
 
-#### 2.2.2 Circuit Breaker Manager for Database layer
+#### 3.2.2 Circuit Breaker Manager for Database layer
 A dedicated manager monitors the health of the Slave database. It implements the standard **CLOSED**, **OPEN**, and **HALF-OPEN** states to prevent cascading failures.
 
 ```javascript
@@ -237,7 +282,7 @@ const SlaveCircuitBreaker = {
 };
 ```
 
-#### 2.2.3 Read/Write Splitting & Fallback Mechanism
+#### 3.2.3 Read/Write Splitting & Fallback Mechanism
 - **Write Operations (POST):** Routed exclusively to the `writePool` (Master DB) to ensure data integrity and immediate consistency.
 - **Read Operations (GET):** Routed to `readPool` (Slave DB) by default. If the Slave is unavailable, the system automatically falls back to `writePool` (Master DB) to maintain high availability.
 
@@ -271,7 +316,7 @@ app.get('/products', async (req, res) => {
 });
 ```
 
-### 2.3 Load Balancer (Nginx)
+### 3.3 Load Balancer (Nginx)
 The Load Balancer acts as the entry point, providing high availability for the application layer through two key mechanisms:
 - **Passive Health Checks:** Nginx monitors server responses in real-time. If a node fails to respond or returns an error, it is temporarily marked as unavailable.
 - **Automatic Failover:** When a request hits a failing node, Nginx automatically retries the request on the next available node in the `upstream` group. The **2s timeout** ensures this transition is nearly invisible to the end user.
@@ -311,7 +356,7 @@ http {
 
 ---
 
-## 3. Setup Guide
+## 4. Setup Guide
 Follow these steps to reproduce the environment.
 
 ### Step 0: Clone the Repository
@@ -358,10 +403,10 @@ curl.exe -s http://localhost/products
 
 ---
 
-## 4. API Functional Testing (Normal State)
+## 5. API Functional Testing (Normal State)
 Verifying standard API behavior when all components are healthy.
 
-### 4.1 Write Operation (POST /products)
+### 5.1 Write Operation (POST /products)
 #### **1st time**
 - **Request:** `POST http://localhost/products`
 - **Body:** `{ "name": "Lok 1", "price": 1412 }`
@@ -454,7 +499,7 @@ Verifying standard API behavior when all components are healthy.
 
 ---
 
-## 5. Chaos Testing & Fault Tolerance
+## 6. Chaos Testing & Fault Tolerance
 Demonstrating the system's resilience by simulating failures.
 
 ### 5.1 API Node Failure (Nginx Failover)
@@ -544,6 +589,6 @@ The API attempts to "probe" the Slave again to see if it has recovered.
 
 ---
 
-## 6. Reference
+## 7. Reference
 - **GitHub Repository:** https://github.com/KidCute1412/SoftwareDesign_Assignment-2
-- **Demo Video:** [Link]
+- **Demo Video:** https://www.youtube.com/watch?v=mURkjqVRa88
